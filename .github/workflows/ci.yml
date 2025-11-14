@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:14
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: vend_bemcol
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        run: npm ci
+      - name: Backend setup
+        run: |
+          cd backend
+          echo "PORT=4000" > .env
+          echo "DATABASE_URL=postgresql://postgres:postgres@localhost:5432/utility_tokens?schema=public" >> .env
+          echo "JWT_ACCESS_SECRET=test" >> .env
+          echo "JWT_REFRESH_SECRET=test" >> .env
+          npm run prisma:generate
+          npx prisma migrate deploy
+          npm run build
+      - name: Typecheck
+        run: npm run -ws typecheck
+      - name: Test
+        run: npm run -ws test
+      - name: Web build
+        run: |
+          cd web
+          echo "VITE_API_BASE_URL=http://localhost:4000" > .env
+          npm run build

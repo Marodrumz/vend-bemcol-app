@@ -1,0 +1,41 @@
+{
+  "name": "@vendbemcol/web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "jest --runInBand",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "7.1.1",
+    "@tanstack/react-query": "5.59.20",
+    "zustand": "5.0.1",
+    "react-hook-form": "7.55.0",
+    "@hookform/resolvers": "5.2.2",
+    "axios": "1.7.9"
+  },
+  "devDependencies": {
+    "vite": "6.1.0",
+    "typescript": "5.8.3",
+    "@types/node": "22.7.6",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/jest-dom": "6.9.1",
+    "@vitejs/plugin-react": "5.1.0",
+    "jest": "30.2.0",
+    "ts-jest": "29.4.5",
+    "@playwright/test": "1.56.1",
+    "tailwindcss": "4.1.16",
+    "@tailwindcss/vite": "4.1.0",
+    "postcss": "8.4.47",
+    "autoprefixer": "10.4.20"
+  }
+}

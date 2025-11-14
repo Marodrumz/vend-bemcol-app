@@ -1,0 +1,44 @@
+{
+  "name": "vend-bemcol-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Electricity Utility Token Purchase platform (web + mobile + backend) with mock + Paystack + MMS adapters, branding system, tests, CI, and production guide.",
+  "workspaces": [
+    "backend",
+    "web",
+    "mobile"
+  ],
+  "scripts": {
+    "prepare": "husky install",
+    "lint": "eslint . --ext .ts,.tsx,.js,.cjs --max-warnings=0",
+    "format": "prettier --write .",
+    "test": "npm run -ws test",
+    "build": "npm run -ws build",
+    "dev": "echo \"Use per-package dev scripts: backend, web, or mobile\"",
+    "ci": "npm ci && npm run lint && npm run -ws typecheck && npm run -ws test && npm run -ws build"
+  },
+  "overrides": {
+    "react-hook-form": "7.55.0",
+    "@hookform/resolvers": "5.2.2"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "20.1.0",
+    "@commitlint/config-conventional": "20.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/nodemailer": "^7.0.3",
+    "@types/pdfkit": "^0.17.3",
+    "eslint": "9.16.0",
+    "husky": "9.1.6",
+    "lint-staged": "15.2.10",
+    "prettier": "3.3.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,cjs,md,json,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

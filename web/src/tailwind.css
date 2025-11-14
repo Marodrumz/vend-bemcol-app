@@ -1,0 +1,15 @@
+@import "tailwindcss";
+/* Brand-driven CSS variables */
+:root {
+  --brand-primary: 11 110 79; /* hex #0B6E4F */
+  --brand-secondary: 15 157 88;
+  --brand-accent: 26 188 156;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+/* Utilities */
+.btn { @apply px-4 py-2 rounded-xl font-medium shadow; }
+.card { @apply rounded-2xl p-6 shadow border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900; }
+.input { @apply px-3 py-2 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 w-full; }
+.link { @apply underline decoration-dotted; }

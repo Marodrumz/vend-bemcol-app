@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  passwordHash  String
+  role          String         @default("user") // 'admin' or 'user'
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  orders        Order[]
+  refreshTokens RefreshToken[]
+  resets        PasswordReset[]
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  tokenHash String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  revokedAt DateTime?
+  @@index([userId])
+}
+
+model Meter {
+  id        String   @id @default(cuid())
+  meterNo   String   @unique
+  brandCode String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  orders    Order[]
+  @@index([brandCode])
+}
+
+model Order {
+  id             String     @id @default(cuid())
+  userId         String
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  meterId        String
+  meter          Meter      @relation(fields: [meterId], references: [id], onDelete: Cascade)
+  amount         Int
+  fees           Int
+  total          Int
+  status         String     @default("pending") // pending|payment_initiated|paid|vend_success|vend_failed|cancelled
+  reference      String?    @unique
+  provider       String?    // payment provider used
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  payment        Payment?
+  vendToken      VendToken?
+  auditLogs      AuditLog[]
+  idempotencyKey String?
+  @@index([userId, createdAt])
+  @@index([reference])
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  orderId   String   @unique
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  provider  String
+  reference String   @unique
+  status    String   // initialized|success|failed
+  raw       Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model VendToken {
+  id        String   @id @default(cuid())
+  orderId   String   @unique
+  token     String
+  groups    String
+  order     Order    @relation(fields: [orderId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String?
+  details   Json?
+  createdAt DateTime @default(now())
+  order     Order?   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId   String?
+  @@index([action, createdAt])
+}
+
+model PasswordReset {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime @default(now())
+  @@index([userId])
+  @@index([expiresAt])
+}
